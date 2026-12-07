@@ -36,12 +36,18 @@ iex> Lingua.detect("what in the world is this", builder_option: :with_languages,
 
 ## Installation
 
-The package can be installed by adding `lingua` to your list of dependencies in `mix.exs`:
+This fork pins Rust Lingua to 1.8.0 and builds the native library from source.
+Install Rust/Cargo 1.91 or newer and a C linker before running `mix deps.compile`.
+Rust 1.91.1 is the tested toolchain. All 75 languages remain enabled.
+Precompiled 0.3.6 artifacts contain Lingua 1.7.2 and are not used by this fork.
+
+Add a reviewed commit from the maintained fork to `mix.exs`, replacing
+`COMMIT_SHA` with its full Git revision:
 
 ```elixir
 def deps do
   [
-    {:lingua, "~> 0.2.0"}
+    {:lingua, github: "www-zaq-ai/lingua_ex", ref: "COMMIT_SHA"}
   ]
 end
 ```
