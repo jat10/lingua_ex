@@ -36,10 +36,13 @@ iex> Lingua.detect("what in the world is this", builder_option: :with_languages,
 
 ## Installation
 
-This fork pins Rust Lingua to 1.8.0 and builds the native library from source.
-Install Rust/Cargo 1.91 or newer and a C linker before running `mix deps.compile`.
-Rust 1.91.1 is the tested toolchain. All 75 languages remain enabled.
-Precompiled 0.3.6 artifacts contain Lingua 1.7.2 and are not used by this fork.
+This fork pins Rust Lingua to 1.8.0 with all 75 languages enabled.
+Supported platforms download a precompiled native library and verify its SHA256
+against the committed checksums. Rust is not required to install these binaries.
+The testing release assets are hosted on `jat10/lingua_ex`.
+
+To build from source, install Rust/Cargo 1.91 or newer and a C linker, then run
+`LINGUA_BUILD=1 mix compile`. Rust 1.91.1 is the tested build toolchain.
 
 Add a reviewed commit from the maintained fork to `mix.exs`, replacing
 `COMMIT_SHA` with its full Git revision:

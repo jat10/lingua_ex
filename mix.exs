@@ -1,7 +1,7 @@
 defmodule Lingua.MixProject do
   use Mix.Project
 
-  @version "0.3.6"
+  @version "0.3.7"
 
   def project do
     [
@@ -50,7 +50,7 @@ defmodule Lingua.MixProject do
   defp deps do
     [
       {:rustler_precompiled, "~> 0.8.4"},
-      {:rustler, "~> 0.37.1"},
+      {:rustler, "~> 0.37.1", optional: true},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.16", only: :test},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
