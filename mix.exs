@@ -35,6 +35,7 @@ defmodule Lingua.MixProject do
         "README.md",
         "LICENSE",
         "native/lingua_nif/Cargo.*",
+        "native/lingua_nif/.cargo",
         "native/lingua_nif/src",
         "checksum-*.exs"
       ]

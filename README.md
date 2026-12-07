@@ -41,8 +41,9 @@ Supported platforms download a precompiled native library and verify its SHA256
 against the committed checksums. Rust is not required to install these binaries.
 The testing release assets are hosted on `jat10/lingua_ex`.
 
-To build from source, install Rust/Cargo 1.91 or newer and a C linker, then run
+To build this repository from source, install Rust/Cargo 1.91 or newer and a C linker, then run
 `LINGUA_BUILD=1 mix compile`. Rust 1.91.1 is the tested build toolchain.
+Applications forcing a source build must also add Rustler as a direct dependency.
 
 Add a reviewed commit from the maintained fork to `mix.exs`, replacing
 `COMMIT_SHA` with its full Git revision:
