@@ -9,7 +9,8 @@ on:
 jobs:
   test:
     name: OTP ${{ matrix.otp }} / Elixir ${{ matrix.elixir }}
-    runs-on: ubuntu-latest
+    # OTP 25 has no prebuilt runtime for the current ubuntu-latest image.
+    runs-on: ${{ matrix.otp == '25' && 'ubuntu-22.04' || 'ubuntu-latest' }}
 
     strategy:
       fail-fast: false
