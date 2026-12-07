@@ -22,8 +22,8 @@ jobs:
             otp: "26"
           - elixir: "1.17"
             otp: "27"
-          - elixir: "1.20.4"
-            otp: "28.1"
+          - elixir: "1.20"
+            otp: "28"
 
     env:
       MIX_ENV: test
