@@ -77,6 +77,20 @@ jobs:
       - name: Run tests
         run: mix test
 
+      - name: Test precompiled binaries without Rust
+        env:
+          LINGUA_BUILD: "0"
+          MIX_BUILD_PATH: ${{ runner.temp }}/lingua-precompiled
+          RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH: ${{ runner.temp }}/lingua-precompiled-cache
+        run: |
+          guard_dir="$RUNNER_TEMP/lingua-no-rust"
+          mkdir -p "$guard_dir"
+          printf '#!/bin/sh\necho "Rust must not be invoked for precompiled tests" >&2\nexit 1\n' > "$guard_dir/cargo"
+          cp "$guard_dir/cargo" "$guard_dir/rustc"
+          chmod +x "$guard_dir/cargo" "$guard_dir/rustc"
+          export PATH="$guard_dir:$PATH"
+          mix test
+
       - name: Run coverage
         if: matrix.elixir == '1.17' && matrix.otp == '27'
         run: mix coveralls.github
