@@ -6,7 +6,7 @@ defmodule Lingua.Nif do
   use RustlerPrecompiled,
     otp_app: :lingua,
     crate: "lingua_nif",
-    base_url: "https://github.com/jat10/lingua_ex/releases/download/v#{version}",
+    base_url: "https://github.com/www-zaq-ai/lingua_ex/releases/download/v#{version}",
     force_build: System.get_env("LINGUA_BUILD") in ["1", "true"],
     version: version,
     targets: [

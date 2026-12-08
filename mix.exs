@@ -24,7 +24,7 @@ defmodule Lingua.MixProject do
     [
       maintainers: ["Josh Rotenberg"],
       licenses: ["Apache-2.0"],
-      links: %{"GitHub" => "https://github.com/joshrotenberg/lingua_ex"},
+      links: %{"GitHub" => "https://github.com/www-zaq-ai/lingua_ex"},
       name: :lingua,
       files: [
         "lib",
