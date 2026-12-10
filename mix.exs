@@ -1,15 +1,12 @@
 defmodule Lingua.MixProject do
   use Mix.Project
 
-  @version "0.3.6"
+  @version "0.3.8"
 
   def project do
     [
       app: :lingua,
       version: @version,
-      # rustler aims to support the three latest Elixir and Erlang versions
-      # so with Elixir 1.15 this is 1.13, 1.14, and 1.15
-      # + Erlang/OTP 26, 25 and 24
       elixir: "~> 1.13",
       start_permanent: Mix.env() == :prod,
       description: description(),
@@ -27,7 +24,7 @@ defmodule Lingua.MixProject do
     [
       maintainers: ["Josh Rotenberg"],
       licenses: ["Apache-2.0"],
-      links: %{"GitHub" => "https://github.com/joshrotenberg/lingua_ex"},
+      links: %{"GitHub" => "https://github.com/www-zaq-ai/lingua_ex"},
       name: :lingua,
       files: [
         "lib",

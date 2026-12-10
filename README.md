@@ -1,10 +1,10 @@
 # Lingua
 
 [![Hex pm](http://img.shields.io/hexpm/v/lingua.svg?style=flat)](https://hex.pm/packages/lingua)
-![Elixir CI](https://github.com/joshrotenberg/lingua_ex/workflows/Elixir%20CI/badge.svg)
+![Elixir CI](https://github.com/www-zaq-ai/lingua_ex/workflows/Elixir%20CI/badge.svg)
 ![License](https://img.shields.io/hexpm/l/lingua)
 ![Hex.pm](https://img.shields.io/hexpm/dw/lingua)
-[![Coverage Status](https://coveralls.io/repos/github/joshrotenberg/lingua_ex/badge.svg?branch=main)](https://coveralls.io/github/joshrotenberg/lingua_ex?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/www-zaq-ai/lingua_ex/badge.svg?branch=main)](https://coveralls.io/github/www-zaq-ai/lingua_ex?branch=main)
 
 Lingua is an [Elixir][0] wrapper for the [Rust][1] [lingua][2] crate with [Rustler][3].
 
@@ -36,12 +36,25 @@ iex> Lingua.detect("what in the world is this", builder_option: :with_languages,
 
 ## Installation
 
-The package can be installed by adding `lingua` to your list of dependencies in `mix.exs`:
+This fork pins Rust Lingua to 1.8.0 with all 75 languages enabled.
+Supported platforms download a precompiled native library and verify its SHA256
+against the committed checksums. Rust is not required to install these binaries.
+Precompiled libraries are downloaded from `www-zaq-ai/lingua_ex` releases.
+The release also builds NIF 2.16 and 2.17 for manual consumers. The default
+installer selects NIF 2.15. The matching versioned release must contain the archives listed in the committed
+checksum file before that version can be installed without Rust.
+
+To build this repository from source, install Rust/Cargo 1.91 or newer and a C linker, then run
+`LINGUA_BUILD=1 mix compile`. Rust 1.91.1 is the tested build toolchain.
+Applications forcing a source build must also add Rustler as a direct dependency.
+
+Add a reviewed commit from the maintained fork to `mix.exs`, replacing
+`COMMIT_SHA` with its full Git revision:
 
 ```elixir
 def deps do
   [
-    {:lingua, "~> 0.2.0"}
+    {:lingua, github: "www-zaq-ai/lingua_ex", ref: "COMMIT_SHA"}
   ]
 end
 ```

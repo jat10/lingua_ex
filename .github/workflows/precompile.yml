@@ -84,6 +84,42 @@ jobs:
           project-dir: "native/lingua_nif"
           cargo-args: "--locked"
 
+      # The Git dependency already pins these nine archive digests. Repackaging
+      # the same library can change the compressed bytes and break installation.
+      - name: Preserve verified v0.3.8 installer archives
+        if: env.PROJECT_VERSION == '0.3.8' && matrix.nif == '2.15'
+        shell: bash
+        env:
+          ARCHIVE_NAME: ${{ steps.build-crate.outputs.file-name }}
+          ARCHIVE_PATH: ${{ steps.build-crate.outputs.file-path }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib
+          import os
+          import re
+          import urllib.request
+          import shutil
+          from pathlib import Path
+
+          name = os.environ["ARCHIVE_NAME"]
+          path = Path(os.environ["ARCHIVE_PATH"])
+          checksums = Path("checksum-Elixir.Lingua.Nif.exs").read_text()
+          expected = re.search(r'"' + re.escape(name) + r'" => "sha256:([a-f0-9]{64})"', checksums)[1]
+          def digest():
+              with path.open("rb") as archive:
+                  sha = hashlib.sha256()
+                  for chunk in iter(lambda: archive.read(1024 * 1024), b""):
+                      sha.update(chunk)
+                  return sha.hexdigest()
+
+          if digest() != expected:
+              url = f"https://github.com/jat10/lingua_ex/releases/download/v0.3.8/{name}"
+              with urllib.request.urlopen(url) as source, path.open("wb") as destination:
+                  shutil.copyfileobj(source, destination)
+          if digest() != expected:
+              raise SystemExit(f"Checksum mismatch for {name}")
+          PYTHON
+
       - name: Artifact upload
         uses: actions/upload-artifact@v4
         with:
