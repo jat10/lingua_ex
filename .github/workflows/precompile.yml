@@ -133,3 +133,28 @@ jobs:
           files: |
             ${{ steps.build-crate.outputs.file-path }}
         if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+
+  verify_download:
+    name: Verify released binary on Linux
+    needs: build_release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.17"
+          otp-version: "27"
+      - name: Test a fresh install from the release
+        env:
+          MIX_ENV: test
+          LINGUA_BUILD: "0"
+          RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH: ${{ runner.temp }}/released-nifs
+        run: |
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get
+          mix test
