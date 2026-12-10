@@ -11,6 +11,12 @@ on:
         required: false
         type: string
 
+permissions:
+  contents: write
+
+env:
+  CARGO_BUILD_JOBS: 2
+
 jobs:
   build_release:
     name: NIF ${{ matrix.nif }} - ${{ matrix.job.target }} (${{ matrix.job.os }})
@@ -35,7 +41,7 @@ jobs:
               os: ubuntu-22.04,
               use-cross: true,
             }
-          - { target: aarch64-apple-darwin, os: macos-14 }
+          - { target: aarch64-apple-darwin, os: macos-15 }
           - {
               target: riscv64gc-unknown-linux-gnu,
               os: ubuntu-22.04,
@@ -62,9 +68,8 @@ jobs:
           echo "PROJECT_VERSION=$(sed -n 's/^  @version "\(.*\)"/\1/p' mix.exs | head -n1)" >> $GITHUB_ENV
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@1.91.1
         with:
-          toolchain: stable
           target: ${{ matrix.job.target }}
 
       - name: Build the project
@@ -77,6 +82,7 @@ jobs:
           nif-version: ${{ matrix.nif }}
           use-cross: ${{ matrix.job.use-cross }}
           project-dir: "native/lingua_nif"
+          cargo-args: "--locked"
 
       - name: Artifact upload
         uses: actions/upload-artifact@v4

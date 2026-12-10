@@ -35,6 +35,7 @@ defmodule Lingua.MixProject do
         "README.md",
         "LICENSE",
         "native/lingua_nif/Cargo.*",
+        "native/lingua_nif/.cargo",
         "native/lingua_nif/src",
         "checksum-*.exs"
       ]
@@ -51,7 +52,7 @@ defmodule Lingua.MixProject do
     [
       {:rustler_precompiled, "~> 0.8.4"},
       {:rustler, "~> 0.37.1", optional: true},
-      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.16", only: :test},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}

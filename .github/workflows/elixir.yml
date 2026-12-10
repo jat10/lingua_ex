@@ -9,7 +9,8 @@ on:
 jobs:
   test:
     name: OTP ${{ matrix.otp }} / Elixir ${{ matrix.elixir }}
-    runs-on: ubuntu-latest
+    # OTP 25 has no prebuilt runtime for the current ubuntu-latest image.
+    runs-on: ${{ matrix.otp == '25' && 'ubuntu-22.04' || 'ubuntu-latest' }}
 
     strategy:
       fail-fast: false
@@ -21,6 +22,8 @@ jobs:
             otp: "26"
           - elixir: "1.17"
             otp: "27"
+          - elixir: "1.20"
+            otp: "28"
 
     env:
       MIX_ENV: test
@@ -35,6 +38,9 @@ jobs:
         with:
           elixir-version: ${{ matrix.elixir }}
           otp-version: ${{ matrix.otp }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@1.91.1
 
       - name: Restore dependencies cache
         uses: actions/cache@v4
@@ -73,6 +79,29 @@ jobs:
 
       - name: Run tests
         run: mix test
+
+      - name: Test precompiled binaries without Rust
+        env:
+          LINGUA_BUILD: "0"
+          MIX_BUILD_PATH: ${{ runner.temp }}/lingua-precompiled
+          RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH: ${{ runner.temp }}/lingua-precompiled-cache
+        run: |
+          # Exercise the archive loader using this revision's source-built library.
+          version=$(sed -n 's/^  @version "\(.*\)"/\1/p' mix.exs)
+          library="liblingua_nif-v${version}-nif-2.15-x86_64-unknown-linux-gnu.so"
+          mkdir -p "$RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH"
+          cp priv/native/lingua_nif.so "$RUNNER_TEMP/$library"
+          archive="$RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH/$library.tar.gz"
+          tar -C "$RUNNER_TEMP" -czf "$archive" "$library"
+          digest=$(sha256sum "$archive" | cut -d' ' -f1)
+          printf '%%{"%s" => "sha256:%s"}\n' "$library.tar.gz" "$digest" > checksum-Elixir.Lingua.Nif.exs
+          guard_dir="$RUNNER_TEMP/lingua-no-rust"
+          mkdir -p "$guard_dir"
+          printf '#!/bin/sh\necho "Rust must not be invoked for precompiled tests" >&2\nexit 1\n' > "$guard_dir/cargo"
+          cp "$guard_dir/cargo" "$guard_dir/rustc"
+          chmod +x "$guard_dir/cargo" "$guard_dir/rustc"
+          export PATH="$guard_dir:$PATH"
+          mix test
 
       - name: Run coverage
         if: matrix.elixir == '1.17' && matrix.otp == '27'

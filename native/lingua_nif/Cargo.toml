@@ -1,6 +1,7 @@
 [package]
 authors = ["Josh Rotenberg <joshrotenberg@gmail.com>"]
 edition = "2024"
+rust-version = "1.91"
 name = "lingua_nif"
 version = "0.1.0"
 
@@ -16,5 +17,5 @@ nif_version_2_16 = ["rustler/nif_version_2_16"]
 nif_version_2_17 = ["rustler/nif_version_2_17"]
 
 [dependencies]
-lingua = "1.7.2"
+lingua = "=1.8.0"
 rustler = "0.37.2"
