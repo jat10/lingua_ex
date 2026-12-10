@@ -86,8 +86,8 @@ jobs:
 
       # The Git dependency already pins these nine archive digests. Repackaging
       # the same library can change the compressed bytes and break installation.
-      - name: Preserve verified v0.3.8 installer archives
-        if: env.PROJECT_VERSION == '0.3.8' && matrix.nif == '2.15'
+      - name: Preserve verified v0.3.7 installer archives
+        if: env.PROJECT_VERSION == '0.3.7' && matrix.nif == '2.15'
         shell: bash
         env:
           ARCHIVE_NAME: ${{ steps.build-crate.outputs.file-name }}
@@ -113,7 +113,7 @@ jobs:
                   return sha.hexdigest()
 
           if digest() != expected:
-              url = f"https://github.com/jat10/lingua_ex/releases/download/v0.3.8/{name}"
+              url = f"https://github.com/jat10/lingua_ex/releases/download/v0.3.7/{name}"
               with urllib.request.urlopen(url) as source, path.open("wb") as destination:
                   shutil.copyfileobj(source, destination)
           if digest() != expected:

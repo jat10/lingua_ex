@@ -36,7 +36,8 @@ iex> Lingua.detect("what in the world is this", builder_option: :with_languages,
 
 ## Installation
 
-This fork pins Rust Lingua to 1.8.0 with all 75 languages enabled.
+This ZAQ fork of [Josh Rotenberg’s lingua_ex](https://github.com/joshrotenberg/lingua_ex)
+pins Rust Lingua to 1.8.0 with all 75 languages enabled.
 Supported platforms download a precompiled native library and verify its SHA256
 against the committed checksums. Rust is not required to install these binaries.
 Precompiled libraries are downloaded from `www-zaq-ai/lingua_ex` releases.
