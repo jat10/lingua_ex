@@ -40,7 +40,7 @@ This ZAQ fork of [Josh Rotenberg’s lingua_ex](https://github.com/joshrotenberg
 pins Rust Lingua to 1.8.0 with all 75 languages enabled.
 Supported platforms download a precompiled native library and verify its SHA-256 checksum
 against the committed checksums. Rust is not required to install these binaries.
-Precompiled libraries are downloaded from `www-zaq-ai/lingua_ex` releases.
+The installer downloads precompiled libraries from the matching `www-zaq-ai/lingua_ex` release.
 The release also builds NIF 2.16 and 2.17 for manual consumers. The default
 installer selects NIF 2.15. The matching versioned release must contain the archives listed in the committed
 checksum file before that version can be installed without Rust.
