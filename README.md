@@ -38,7 +38,7 @@ iex> Lingua.detect("what in the world is this", builder_option: :with_languages,
 
 This ZAQ fork of [Josh Rotenberg’s lingua_ex](https://github.com/joshrotenberg/lingua_ex)
 pins Rust Lingua to 1.8.0 with all 75 languages enabled.
-Supported platforms download a precompiled native library and verify its SHA256
+Supported platforms download a precompiled native library and verify its SHA-256 checksum
 against the committed checksums. Rust is not required to install these binaries.
 Precompiled libraries are downloaded from `www-zaq-ai/lingua_ex` releases.
 The release also builds NIF 2.16 and 2.17 for manual consumers. The default
